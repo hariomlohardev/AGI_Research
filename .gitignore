@@ -66,6 +66,7 @@ node_modules/
 # Curated notebooks, Python exports, tests, docs and result summaries are tracked.
 
 # Dataset downloads and optional experiment trackers
+/data/
 /month_*/data/
 wandb/
 lightning_logs/
