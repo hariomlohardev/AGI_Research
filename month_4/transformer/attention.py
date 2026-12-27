@@ -4,14 +4,28 @@ from positions import RoPE
 
 
 class MultiHeadAttention(nn.Module):
-    def __init__(self, emb_d, n_head,block_size,batch_size=128 , dtype = torch.float64):
+    def __init__(self, emb_d, n_head,n_head_kv ,block_size , dtype = torch.float64):
         super().__init__()
         assert emb_d % n_head == 0
+        assert n_head_kv > 0
+        assert n_head % n_head_kv == 0
+        
         self.emb_d = emb_d
         self.n_head = n_head
         self.block_size = block_size
+        self.group = n_head // n_head_kv
 
-        self.qkv = nn.Linear(in_features=emb_d , out_features=3 * emb_d , bias=False,dtype=dtype)
+        self.q = nn.Linear(in_features=emb_d , out_features= emb_d , bias=False, dtype=dtype)
+        self.k = nn.Linear(
+            emb_d, (emb_d // n_head) * n_head_kv,
+            bias=False, dtype=dtype
+        )
+
+        self.v = nn.Linear(
+            emb_d, (emb_d // n_head) * n_head_kv,
+            bias=False, dtype=dtype
+        )
+
         self.proj = nn.Linear(in_features=emb_d , out_features=emb_d , bias= False,dtype=dtype )
 
         self.rope = RoPE(emb_d//n_head,max_seq_len=block_size * 12 ,dtype=dtype)
@@ -42,13 +56,11 @@ class MultiHeadAttention(nn.Module):
         nh = self.n_head
         Dh = self.emb_d // nh
 
-        qkv = self.qkv(x) # (B,T,3*emb_d)
-
-        q,k,v = qkv.split(emb_d ,dim=-1) # (B,T,emb_d)
+        q,k,v = self.q(x), self.k(x), self.v(x)
 
         q = q.view(B,T,nh,Dh).transpose(1,2) # (B,nh,T,Dh)
-        k = k.view(B,T,nh,Dh).transpose(1,2) # (B,nh,T,Dh)
-        v = v.view(B,T,nh,Dh).transpose(1,2) # (B,nh,T,Dh)
+        k = k.view(B,T,nh // self.group,Dh).transpose(1,2) # (B,nh // self.group,T,Dh)
+        v = v.view(B,T,nh // self.group,Dh).transpose(1,2) # (B,nh // self.group,T,Dh)
 
         if use_cache:
             start_pos = self.cache_len
@@ -92,6 +104,9 @@ class MultiHeadAttention(nn.Module):
 
             q,k = self.rope(q) , self.rope(k)
             mask = self.tril[:T,:T]
+
+        k = k.repeat_interleave(self.group,dim=1)
+        v = v.repeat_interleave(self.group,dim=1)
         
             
         wei = MultiHeadAttention._attention(k,q,v,Dh=Dh , mask=mask) # (B,nh,T,Dh)
@@ -121,17 +136,3 @@ class MultiHeadAttention(nn.Module):
         return wei 
        
 
-if __name__ == "__main__":
-    print("Attention module is running!")
-
-    model = MultiHeadAttention(
-        emb_d=64,
-        n_head=4,
-        block_size=32
-    )
-
-    x = torch.randn(2, 4, 64, dtype=torch.float64)
-    out = model(x)
-
-    print("Input shape:", x.shape)
-    print("Output shape:", out.shape)

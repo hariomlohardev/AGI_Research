@@ -37,7 +37,7 @@ class FFN_SwiGLU(nn.Module):
         return self.down_proj(hidden)
 
 class Block(nn.Module):
-    def __init__(self,emb_d, n_head, block_size,
+    def __init__(self,emb_d, n_head, n_head_kv,block_size,
                 non_linearity="gelu", norm = "ln", eps =1e-5, norm_pos = "pre",
                 masked=True, bias=False, dtype = torch.float64):
         super().__init__()
@@ -51,7 +51,7 @@ class Block(nn.Module):
 
         norm_cls = nn.LayerNorm if norm == "ln" else nn.RMSNorm
 
-        self.mha = MultiHeadAttention(emb_d,n_head,block_size,dtype)
+        self.mha = MultiHeadAttention(emb_d,n_head,n_head_kv,block_size,dtype)
         self.norm1 = norm_cls(emb_d, eps=eps, dtype=dtype)
 
         self.ffn = FNN_GELU(emb_d, bias=bias,dtype=dtype) if non_linearity == "gelu" else FFN_SwiGLU(emb_d, bias=bias, dtype=dtype)
@@ -60,10 +60,10 @@ class Block(nn.Module):
 
     def forward(self,x,use_cache=False):
         if self.norm_pos == "pre":
-            x = x + self.mha(self.norm1(x), masked=self.masked, use_cache=use_cache)
+            x = x + self.mha(self.norm1(x), use_cache=use_cache)
             x = x + self.ffn(self.norm2(x))
         else:
-            x = self.norm1(x + self.mha(x, masked=self.masked, use_cache=use_cache))
+            x = self.norm1(x + self.mha(x, use_cache=use_cache))
             x = self.norm2(x + self.ffn(x))
         return x
 
