@@ -1,51 +1,35 @@
-# AI Research Journey 🚀
+# AGI Research Journey 🚀
 
-Hi, I'm **Hariom Lohar** from Madhya Pradesh, India.
+Hi, I’m **Hariom Lohar** from Madhya Pradesh, India, and my goal is to become an **AI Research Scientist**.
 
-My goal is to become an **AI Research Scientist**. This repo is where I keep everything I learn along the way: notes, code, and projects. I'm building things from scratch to understand them deeply, not just use them.
 
-If you're learning the same things, let's connect! We can learn together, share ideas, and help each other.
+<p align="center">
+  <img src="assets\banner.jpg" width="100%" alt="Training loss curve">
+</p>
 
----
 
-## 📚 What's inside
+This repo is my learning log: math, code, notebooks and projects. I build things from scratch to understand them, not just use them.
 
-### `month_1` — Math and Basics
-- Linear algebra
-- Autograd (automatic differentiation) built from scratch in NumPy
-- Related repo: [micrograd-hk](https://github.com/hariomlohardev/micrograd-hk)
+## 🗺️ Progress
 
-### `month_2` — Probability and Classical ML
-- Probability
-- Information theory
-- Classical machine learning
+| Month | Focus | Highlights |
+|---|---|---|
+| [1](month_1) | Math, gradients, optimizers | Linear algebra, SVD, PCA, autograd, MLP, RMSProp, Adam |
+| [2](month_2) | Probability and classical ML | Bayes, distributions, CLT, maximum likelihood, minisklearn |
+| [3](month_3) | Deep learning with PyTorch | CNNs, AlexNet, VGG, ResNet-20, RNN, LSTM, GRU |
+| [4](month_4) | Transformers 🔄 | Tokenizer, attention, positional encoding, mini-GPT, GQA, MoE |
 
-### `month_3` — PyTorch and Deep Learning
-- PyTorch, from basics to advanced
-- Reading and understanding papers like **AlexNet** and **ResNet**
-- Models coded by hand:
-  - MLP
-  - CNN
-  - RNN
-  - LSTM
-  - GRU
-- Text generation experiments
-- 🔜 Coming soon: a separate repo for an **LSTM trained on the Shakespeare dataset**
+## 🔗 Projects and related repos
 
----
+- [micrograd-hk](https://github.com/hariomlohardev/micrograd-hk): my autograd engine.
+- [mini-sklearn](https://github.com/hariomlohardev/mini-sklearn): a small version of scikit-learn, built with only Python’s built-in libraries.
+- [transformer_in_numpy](https://github.com/hariomlohardev/transformer_in_numpy): a transformer from scratch in NumPy.
+- [shakespeare-LSTM](https://github.com/hariomlohardev/shakespeare-LSTM): an LSTM trained on Shakespeare.
 
-## 🔄 Work in progress
-This repo grows as I learn. New months, projects, and notes will be added regularly.
+## 🤝 Let’s learn together
 
-## 🤝 Let's learn together
-Learning the same things? Feel free to:
-- Open an issue or start a discussion
-- Share resources or suggestions
-- Reach out to study or build together
+Learning the same things? Open an issue, share a resource or reach out.
 
-I'm happy to help, and I'd love your help too.
-
-## 📬 Contact
-- 🌐 Portfolio: [hariomlohardev.github.io](https://hariomlohardev.github.io)
-- 📧 Email: hariomlohar.new@gmail.com
-- 💻 GitHub: [@hariomlohardev](https://github.com/hariomlohardev)
+- 🌐 [hariomlohardev.github.io](https://hariomlohardev.github.io)
+- 📧 hariomlohar.new@gmail.com
+- 💻 [@hariomlohardev](https://github.com/hariomlohardev)
